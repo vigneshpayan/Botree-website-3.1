@@ -28,7 +28,7 @@ export function Mono({ children, className = "" }: { children: React.ReactNode; 
 }
 
 export function H2({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <h2 className={`text-[34px] leading-[1.03] tracking-[-0.035em] sm:text-[44px] lg:text-[52px] ${className}`}>{children}</h2>;
+  return <h2 className={`t-heading ${className}`}>{children}</h2>;
 }
 
 const statusText: Record<Status, string> = { illustrative: "Illustrative sample data", pending: "Pending verification", placeholder: "Placeholder", approved: "" };
@@ -36,7 +36,7 @@ const statusText: Record<Status, string> = { illustrative: "Illustrative sample 
 export function StatusBadge({ status, dark = false, className = "", label }: { status: Status; dark?: boolean; className?: string; label?: string }) {
   if (status === "approved") return null;
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[10.5px] uppercase tracking-[0.04em] ${dark ? "bg-white/10 text-white/70" : "bg-canvas text-muted"} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.05em] ${dark ? "bg-white/10 text-white/70" : "bg-canvas text-muted"} ${className}`}>
       <span className="h-1.5 w-1.5 rounded-full bg-magenta" aria-hidden />
       {label ?? statusText[status]}
     </span>

@@ -15,16 +15,16 @@ function ModuleCard({ m }: { m: PrismModule }) {
     <article className="flex h-full flex-col rounded-[22px] bg-lilac-50 p-6">
       <div className="flex items-center justify-between gap-3">
         <Mono className="text-violet">{m.for}</Mono>
-        <span className={`shrink-0 rounded-full px-2.5 py-1 text-[12px] font-medium ${m.kind === "Agentic" ? "bg-violet text-white" : "bg-paper text-violet ring-1 ring-inset ring-lilac"}`}>{m.kind}</span>
+        <span className={`shrink-0 rounded-full px-2.5 py-1 t-caption font-medium ${m.kind === "Agentic" ? "bg-violet text-white" : "bg-paper text-violet ring-1 ring-inset ring-lilac"}`}>{m.kind}</span>
       </div>
-      <h3 className="mt-3 text-[24px] leading-tight tracking-[-0.025em]">{m.name}</h3>
-      <p className="mt-2.5 text-[15px] leading-[1.5] text-muted">{m.body}</p>
+      <h3 className="mt-3 t-card-title">{m.name}</h3>
+      <p className="mt-2.5 t-body text-muted">{m.body}</p>
       <div className="mt-auto pt-6">
         <div className="rounded-[14px] bg-paper px-4 py-3.5">
           {m.stat ? (
-            <p className="flex items-center gap-3"><span className="text-[30px] leading-none tracking-[-0.03em] text-violet">{m.stat}</span><span className="text-[14px] leading-snug text-muted">{m.outcome}</span></p>
+            <p className="flex items-center gap-3"><span className="t-stat-sm text-violet">{m.stat}</span><span className="t-compact text-muted">{m.outcome}</span></p>
           ) : (
-            <p className="flex gap-2.5 text-[14.5px] leading-snug"><Check className="mt-[3px]! text-violet" />{m.outcome}</p>
+            <p className="flex gap-2.5 t-compact"><Check className="mt-[3px]! text-violet" />{m.outcome}</p>
           )}
         </div>
       </div>
@@ -50,7 +50,7 @@ export function PrismModules() {
       <Container>
         <div className="grid gap-5 lg:grid-cols-[1fr_380px] lg:items-end">
           <div><Tag>{modules.tag}</Tag><H2 className="mt-4 max-w-[860px]">{modules.headline}</H2></div>
-          <p className="text-[16px] leading-[1.5] text-muted">{modules.body}</p>
+          <p className="t-lead text-muted">{modules.body}</p>
         </div>
 
         <div role="tablist" aria-label="Jobs to be done" className="mt-8 inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-canvas p-1 ring-1 ring-inset ring-line">

@@ -16,8 +16,8 @@ export function AiInAction() {
         <div className="grid gap-5 lg:grid-cols-[1fr_420px] lg:items-end">
           <div><Tag>AI in action</Tag><H2 className="mt-4">{ai.headline}</H2></div>
           <div>
-            <p className="text-[20px] leading-snug tracking-[-0.02em]">{ai.sub}</p>
-            <p className="mt-2 text-[15px] leading-[1.5] text-muted">{ai.body}</p>
+            <p className="t-title-lg">{ai.sub}</p>
+            <p className="mt-2 t-lead text-muted">{ai.body}</p>
           </div>
         </div>
 
@@ -45,8 +45,8 @@ export function AiInAction() {
                 <button onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} onClick={() => setActive(i)} aria-pressed={i === active}
                   className={`flex h-full w-full flex-col items-start rounded-[16px] p-4 text-left transition-colors ${i === active ? "bg-ink text-white" : "bg-paper hover:bg-lilac-50"}`}>
                   <Mono className={i === active ? "text-lilac" : "text-muted"}>{l.n} · {l.q}</Mono>
-                  <p className="mt-2 text-[20px] tracking-[-0.02em]">{l.t}</p>
-                  <p className={`mt-1 text-[13.5px] leading-[1.45] ${i === active ? "text-white/70" : "text-muted"}`}>{l.b}</p>
+                  <p className="mt-2 t-card-title">{l.t}</p>
+                  <p className={`mt-1 t-compact ${i === active ? "text-white/70" : "text-muted"}`}>{l.b}</p>
                 </button>
               </li>
             ))}

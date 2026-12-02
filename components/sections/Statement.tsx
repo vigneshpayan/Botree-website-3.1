@@ -20,7 +20,7 @@ export function Statement() {
   return (
     <Frame label="Scale" className="py-20 sm:py-28">
       <Container>
-        <p ref={ref} className="mx-auto max-w-[1080px] text-[28px] leading-[1.2] tracking-[-0.025em] sm:text-[38px] lg:text-[46px]">
+        <p ref={ref} className="mx-auto max-w-[1080px] t-statement">
           {reduced
             ? <>{statement.lead} <span className="text-tone2">{statement.rest}</span></>
             : words.map((w, i) => <Word key={i} w={w} p={scrollYProgress} range={[i / words.length, (i + 1) / words.length]} accent={i >= lead.length - 2 && i < lead.length} />)}
@@ -28,7 +28,7 @@ export function Statement() {
         <dl className="mt-16 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
           {metrics.map((m) => (
             <div key={m.label} className="rounded-[18px] bg-canvas px-5 py-5">
-              <dd className="text-[30px] leading-none tracking-[-0.04em] sm:text-[36px]">{m.value}</dd>
+              <dd className="t-stat-lg">{m.value}</dd>
               <dt className="mt-3"><Mono className="text-muted">{m.label}</Mono></dt>
             </div>
           ))}

@@ -158,8 +158,8 @@ export function Hero() {
   return (
     <section id="top" className="mesh-top relative mx-2 mt-3 overflow-hidden rounded-[22px] bg-paper sm:mx-3 sm:rounded-[28px]">
       <Container className="pt-14 text-center sm:pt-20">
-        <motion.h1 {...rise(0)} className="mx-auto text-[42px] leading-[1] tracking-[-0.045em] sm:text-[60px] lg:text-[76px]">
-          {hero.headline[0]}<br />{accentSplit(hero.headline[1])}
+        <motion.h1 {...rise(0)} className="mx-auto t-display">
+          {hero.headline[0]}{" "}<br />{accentSplit(hero.headline[1])}
         </motion.h1>
         <motion.p {...rise(0.1)} className="mx-auto mt-6 max-w-[600px] text-[17px] leading-[1.5] text-muted sm:text-[19px]">{hero.body}</motion.p>
         <motion.div {...rise(0.18)} className="mt-8 flex justify-center">

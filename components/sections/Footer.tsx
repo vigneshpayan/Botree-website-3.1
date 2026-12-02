@@ -10,7 +10,7 @@ export function Footer() {
           <div className="max-w-[460px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/botree-logo.svg" alt="Botree Software" width={173} height={40} className="h-9 w-auto brightness-0 invert" />
-            <p className="mt-4 text-[15.5px] leading-[1.6] text-white/70">{footer.about}</p>
+            <p className="mt-4 t-body text-white/70">{footer.about}</p>
           </div>
           <ul className="flex flex-wrap items-center gap-3" aria-label="Certifications">
             {footer.badges.map((b) => (
@@ -32,8 +32,8 @@ export function Footer() {
             <p className="border-b border-white/15 pb-1.5"><Mono className="text-white/60">Contact</Mono></p>
             <address className="mt-3 text-[14px] not-italic leading-relaxed text-white/85">
               {footer.address.map((l) => <span key={l} className="block">{l}</span>)}
-              <a href={`tel:${footer.phone.replace(/\s/g, "")}`} className="mt-2 block hover:text-lilac">{footer.phone}</a>
-              <a href={`mailto:${footer.email}`} className="block hover:text-lilac">{footer.email}</a>
+              <a href={`tel:${footer.phone.replace(/\s/g, "")}`} className="mt-2 block py-0.5 hover:text-lilac">{footer.phone}</a>
+              <a href={`mailto:${footer.email}`} className="block py-0.5 hover:text-lilac">{footer.email}</a>
             </address>
           </div>
         </div>
@@ -43,7 +43,7 @@ export function Footer() {
         </div>
       </Container>
       <p aria-hidden className="grad-text -mb-[4vw] select-none px-3 pt-8 text-center text-[27vw] font-medium leading-[0.8] tracking-[-0.06em] opacity-90">Botree</p>
-      <Container className="relative flex flex-wrap justify-between gap-2 border-t border-white/10 pb-5 pt-4 text-[12.5px] text-white/50">
+      <Container className="relative flex flex-wrap justify-between gap-2 border-t border-white/10 pb-5 pt-4 t-caption text-white/50">
         <span>The route-to-market backbone for the AI era.</span>
         <span>© 2026 Botree Software. Botree.ai is a trademark of Botree Software.</span>
       </Container>

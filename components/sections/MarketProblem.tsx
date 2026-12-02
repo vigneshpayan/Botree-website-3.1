@@ -94,7 +94,7 @@ function Scene({ active, onPick, connected }: { active: StakeholderId; onPick: (
         const on = id === active;
         return (
           <button key={id} tabIndex={-1} aria-hidden onClick={() => onPick(id)}
-            className={`absolute -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] font-medium shadow-sm transition-colors ${on ? "bg-violet text-white" : "bg-paper text-ink ring-1 ring-line"}`}
+            className={`absolute -translate-x-1/2 translate-y-2 whitespace-nowrap rounded-full px-2.5 py-1 t-caption font-medium shadow-sm transition-colors ${on ? "bg-violet text-white" : "bg-paper text-ink ring-1 ring-line"}`}
             style={pct(front)}>{st.label}</button>
         );
       })}
@@ -122,7 +122,7 @@ export function MarketProblem() {
       <Container>
         <div className="grid gap-5 lg:grid-cols-[1fr_400px] lg:items-end">
           <div><Tag>The market problem</Tag><H2 className="mt-4">{problem.headline}</H2></div>
-          <p className="text-[16px] leading-[1.5] text-muted">{problem.body}</p>
+          <p className="t-lead text-muted">{problem.body}</p>
         </div>
 
         {/* Who: a segmented tab control; the active pill slides between options */}
@@ -140,7 +140,7 @@ export function MarketProblem() {
         </div>
 
         <div className="mt-3 grid gap-3 lg:grid-cols-2">
-          <div className="relative h-[320px] overflow-hidden rounded-[22px] bg-lilac-50 ring-1 ring-inset ring-line sm:h-[420px] lg:h-auto lg:min-h-[460px]">
+          <div className="relative h-[320px] overflow-hidden rounded-[22px] bg-[#fcfaff] ring-1 ring-inset ring-line sm:h-[420px] lg:h-auto lg:min-h-[460px]">
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="relative aspect-[730/640] max-h-full w-full"><Scene active={active} onPick={pick} connected={connected} /></div>
             </div>
@@ -149,22 +149,22 @@ export function MarketProblem() {
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={active} className="flex h-full flex-col" initial={reduced ? false : { opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={reduced ? undefined : { opacity: 0 }} transition={{ duration: 0.22 }}>
                 <Mono className="text-violet">{cur.label} · {cur.decides}</Mono>
-                <p className="mt-2 text-[24px] leading-tight tracking-[-0.025em]">{cur.title}</p>
+                <h3 className="mt-2 t-card-title">{cur.title}</h3>
                 <div className="mt-5 flex flex-1 flex-col gap-3">
                   <div className={`flex flex-col rounded-[16px] bg-paper p-4 transition-[box-shadow,opacity] duration-500 ring-1 ring-inset ring-line ${connected ? "" : "ring-2 ring-magenta/50"}`}>
                     <Mono className="text-muted">Without Botree</Mono>
-                    <ul className="mt-2.5 space-y-2">{cur.today.map((t) => <li key={t} className="flex gap-2 text-[13.5px] leading-snug text-muted"><Cross className="text-magenta" />{t}</li>)}</ul>
+                    <ul className="mt-2.5 space-y-2">{cur.today.map((t) => <li key={t} className="flex gap-2 t-compact text-muted"><Cross className="text-magenta" />{t}</li>)}</ul>
                   </div>
                   <div className={`flex flex-col rounded-[16px] p-4 transition-[box-shadow,opacity] duration-500 ${connected ? "border-grad border-grad-2 shadow-[0_14px_30px_-20px_rgba(247,37,133,.45)]" : "bg-paper opacity-60"}`}>
                     <Mono className="text-violet">With Botree</Mono>
-                    <ul className="mt-2.5 space-y-2">{cur.withBotree.map((t) => <li key={t} className="flex gap-2 text-[13.5px] leading-snug"><Check className="text-violet" />{t}</li>)}</ul>
+                    <ul className="mt-2.5 space-y-2">{cur.withBotree.map((t) => <li key={t} className="flex gap-2 t-compact"><Check className="text-violet" />{t}</li>)}</ul>
                     <div className="mt-4 grid grid-cols-2 gap-x-5 gap-y-3 border-t border-line pt-3.5">
-                      {cur.stats.map((st) => <div key={st.l}><p className="grad-num w-fit pb-0.5 text-[26px] leading-none tracking-[-0.03em]">{st.v}</p><Mono className="mt-1.5 block text-muted">{st.l}</Mono></div>)}
+                      {cur.stats.map((st) => <div key={st.l}><p className="grad-num w-fit pb-0.5 t-stat-sm">{st.v}</p><Mono className="mt-1.5 block text-muted">{st.l}</Mono></div>)}
                     </div>
                     <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-3.5">
                       <Mono className="text-muted">Runs on</Mono>
                       <ul className="flex flex-wrap gap-1.5">
-                        {cur.runsOn.map((r) => <li key={r} className="flex items-center gap-1.5 rounded-full bg-lilac-50 px-2.5 py-1 text-[12.5px] text-ink"><span className="h-1.5 w-1.5 rounded-full bg-violet" aria-hidden />{r}</li>)}
+                        {cur.runsOn.map((r) => <li key={r} className="flex items-center gap-1.5 rounded-full bg-lilac-50 px-2.5 py-1 t-caption text-ink"><span className="h-1.5 w-1.5 rounded-full bg-violet" aria-hidden />{r}</li>)}
                       </ul>
                     </div>
                   </div>

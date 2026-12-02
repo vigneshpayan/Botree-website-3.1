@@ -20,7 +20,7 @@ export function Button({
     <a
       href={href}
       onClick={() => event && track(event, { location, label: String(children) })}
-      className={`group inline-flex h-11 items-center justify-between gap-4 rounded-[14px] pl-4 pr-1.5 text-[14.5px] font-medium transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98] ${s.btn} ${className}`}
+      className={`group inline-flex h-11 items-center justify-between gap-4 rounded-[14px] pl-4 pr-1.5 t-compact font-medium transition-[background-color,box-shadow,color,transform] duration-200 active:scale-[0.98] ${s.btn} ${className}`}
     >
       <span>{children}</span>
       <span className={`grid h-8 w-8 place-items-center rounded-[10px] transition-transform duration-300 group-hover:rotate-[-45deg] ${s.orb}`} aria-hidden>

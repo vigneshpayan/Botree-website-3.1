@@ -72,7 +72,7 @@ function Greeting({ start, onDone }: { start: boolean; onDone: () => void }) {
   return (
     <div className="flex items-start gap-2.5">
       <Avatar />
-      <div className="rounded-[16px] rounded-tl-[6px] bg-paper p-3.5 text-[14.5px] shadow-[0_1px_0_rgba(11,7,18,.04)] ring-1 ring-line" aria-label={GREETING}>
+      <div className="rounded-[16px] rounded-tl-[6px] bg-paper p-3.5 t-body shadow-[0_1px_0_rgba(11,7,18,.04)] ring-1 ring-line" aria-label={GREETING}>
         {reduced ? GREETING : GREETING.slice(0, n)}
         {!done && <span className="caret ml-0.5 inline-block h-3.5 w-[6px] translate-y-0.5 rounded-sm bg-violet" />}
       </div>
@@ -103,7 +103,7 @@ function Answer({ qi, onTick, onDone }: { qi: number | null; onTick: () => void;
   const appear = (d: number) => (reduced ? {} : { initial: { opacity: 0, y: 6 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.3 } });
   return (
     <div className="max-w-[92%] rounded-[16px] rounded-tl-[6px] bg-paper p-3.5 shadow-[0_1px_0_rgba(11,7,18,.04)] ring-1 ring-line">
-      <p className="text-[14.5px] leading-[1.5]">{words.slice(0, n).join(" ")}{!done && <span className="caret ml-0.5 inline-block h-3.5 w-[6px] translate-y-0.5 rounded-sm bg-violet" />}</p>
+      <p className="t-body">{words.slice(0, n).join(" ")}{!done && <span className="caret ml-0.5 inline-block h-3.5 w-[6px] translate-y-0.5 rounded-sm bg-violet" />}</p>
       {done && q && (
         <div className="mt-3 space-y-2.5">
           <motion.div {...appear(0)}>
@@ -196,7 +196,7 @@ export function PrismDemo() {
         <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12">
           <div><Tag dark>Botree Prism</Tag><H2 className="mt-4 max-w-[820px]">{prism.headline}</H2></div>
           <div className="lg:max-w-[540px]">
-            <p className="text-[15.5px] leading-[1.5] text-muted-dark">{prism.body}</p>
+            <p className="t-lead text-muted-dark">{prism.body}</p>
             <div className="mt-5 flex flex-wrap gap-2.5 lg:flex-nowrap">
               <Button location="prism" variant="light" href="#platform" event="product_explore">{prism.primary}</Button>
               <Button location="prism" variant="violet">{prism.secondary}</Button>
@@ -219,7 +219,7 @@ export function PrismDemo() {
                 {prism.kpis.map((k, i) => (
                   <div key={k.label} className={`group rounded-[16px] p-4 transition-[background-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-16px_rgba(42,18,64,.45)] ${(focus === 0 && i === 0) || (focus === 1 && i === 1) || (focus === 2 && i === 0) ? "bg-lilac-100 ring-1 ring-inset ring-lilac" : "bg-canvas hover:bg-lilac-50"}`}>
                     <Mono className="text-muted">{k.label}</Mono>
-                    <p className="mt-2 text-[26px] leading-none tracking-[-0.03em] tabular-nums"><CountUp value={k.value} start={dashIn} /></p>
+                    <p className="mt-2 t-stat-sm tabular-nums"><CountUp value={k.value} start={dashIn} /></p>
                     <span className={`mt-2 inline-block rounded-full px-2 py-0.5 font-mono text-[11px] ${k.delta.startsWith("-") ? "bg-pink-100 text-[#8f0a4c]" : "bg-lilac-100 text-purple"}`}>{k.delta}</span>
                   </div>
                 ))}
@@ -239,7 +239,7 @@ export function PrismDemo() {
                         <span className="h-2.5 overflow-hidden rounded-full bg-paper group-hover/row:bg-canvas">
                           <motion.span className={`block h-full rounded-full transition-colors ${hot ? "bg-magenta" : "bg-lilac group-hover/row:bg-violet"}`} initial={{ width: 0 }} animate={{ width: dashIn ? `${t.v}%` : 0 }} transition={reduced ? { duration: 0 } : { duration: 0.9, delay: 0.15 + i * 0.07, ease: [0.22, 1, 0.36, 1] }} />
                         </span>
-                        <span className="text-right font-mono text-[11.5px] text-muted group-hover/row:text-ink">
+                        <span className="text-right font-mono t-caption text-muted group-hover/row:text-ink">
                           {askable ? <><span className="group-hover/row:hidden">{t.v}</span><span className="hidden text-violet group-hover/row:inline">Ask</span></> : t.v}
                         </span>
                       </button>
@@ -256,7 +256,7 @@ export function PrismDemo() {
                         {r.hot && <span className="relative flex h-2 w-2" aria-hidden><span className="absolute inset-0 animate-ping rounded-full bg-magenta/60 motion-reduce:hidden" /><span className="relative h-2 w-2 rounded-full bg-magenta" /></span>}
                         {r.hot ? <button type="button" onClick={() => ask(0)} disabled={busy} className="underline decoration-line-2 underline-offset-4 transition-colors hover:text-violet hover:decoration-violet disabled:no-underline">{r.d}</button> : r.d}
                       </span>
-                      <span className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[10.5px] transition-colors duration-500 ${r.hot && focus === 0 ? "bg-magenta text-white" : "bg-paper text-muted"}`}>{r.s}</span>
+                      <span className={`shrink-0 rounded-full px-2 py-0.5 font-mono text-[11px] transition-colors duration-500 ${r.hot && focus === 0 ? "bg-magenta text-white" : "bg-paper text-muted"}`}>{r.s}</span>
                     </li>
                   ))}
                 </ul>
@@ -271,11 +271,11 @@ export function PrismDemo() {
                   <Avatar />
                   <div>
                     <p className="text-[14px] font-medium leading-tight">Ask Prism</p>
-                    <p className="flex items-center gap-1.5 text-[11.5px] text-muted"><span className="relative flex h-1.5 w-1.5" aria-hidden><span className="absolute inset-0 animate-ping rounded-full bg-violet/50 motion-reduce:hidden" /><span className="relative h-1.5 w-1.5 rounded-full bg-violet" /></span>Live on your sales data</p>
+                    <p className="flex items-center gap-1.5 t-caption text-muted"><span className="relative flex h-1.5 w-1.5" aria-hidden><span className="absolute inset-0 animate-ping rounded-full bg-violet/50 motion-reduce:hidden" /><span className="relative h-1.5 w-1.5 rounded-full bg-violet" /></span>Live on your sales data</p>
                   </div>
                 </div>
                 <button type="button" onClick={reset} disabled={phase !== "idle" || msgs.length === 0}
-                  className="rounded-full px-2.5 py-1 text-[12px] text-muted ring-1 ring-line transition-colors hover:bg-paper hover:text-ink disabled:opacity-0">New chat</button>
+                  className="rounded-full px-2.5 py-1 t-caption text-muted ring-1 ring-line transition-colors hover:bg-paper hover:text-ink disabled:opacity-0">New chat</button>
               </div>
               <div ref={scroller} className="min-h-0 flex-1 space-y-3 overflow-y-auto scroll-smooth p-4" aria-live="polite">
                 <Greeting start={inView} onDone={() => setGreeted(true)} />
@@ -302,15 +302,15 @@ export function PrismDemo() {
                 <div className={`mb-2.5 flex flex-wrap gap-1.5 transition-opacity duration-500 ${greeted ? "opacity-100" : "opacity-0"}`}>
                   {prism.questions.map((q, i) => (
                     <button key={q.q} onClick={() => ask(i)} disabled={busy}
-                      className="group/chip inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-left text-[12.5px] ring-1 ring-inset ring-lilac-100 transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-violet hover:text-white hover:ring-violet active:scale-[0.97] disabled:opacity-50 disabled:hover:bg-paper disabled:hover:text-ink">
+                      className="group/chip inline-flex items-center gap-1.5 rounded-full bg-paper px-3 py-1.5 text-left t-caption ring-1 ring-inset ring-lilac-100 transition-[background-color,color,box-shadow,transform] duration-200 hover:bg-violet hover:text-white hover:ring-violet active:scale-[0.97] disabled:opacity-50 disabled:hover:bg-paper disabled:hover:text-ink">
                       {q.q}<span className="-mr-0.5 w-0 overflow-hidden transition-[width] duration-200 group-hover/chip:w-3" aria-hidden>→</span>
                     </button>
                   ))}
                 </div>
-                <form onSubmit={onSubmit} className={`flex items-center gap-2 rounded-[14px] bg-paper p-1.5 pl-3.5 transition-shadow duration-300 ${phase === "typing" ? "ring-2 ring-violet" : "ring-1 ring-lilac focus-within:ring-2 focus-within:ring-violet focus-within:shadow-[0_0_0_6px_rgba(126,0,204,.08)]"} ${greeted && !touched && !draft && phase === "idle" ? "prism-nudge" : ""}`}>
+                <form onSubmit={onSubmit} className={`flex items-center gap-2 rounded-[14px] bg-paper p-1.5 pl-3.5 transition-shadow duration-300 ${phase === "typing" ? "ring-2 ring-violet" : "ring-1 ring-violet/60 focus-within:ring-2 focus-within:ring-violet focus-within:shadow-[0_0_0_6px_rgba(126,0,204,.08)]"} ${greeted && !touched && !draft && phase === "idle" ? "prism-nudge" : ""}`}>
                   <label htmlFor="prism-q" className="sr-only">Ask Prism</label>
                   <input id="prism-q" value={draft} onChange={(e) => setDraft(e.target.value)} readOnly={phase === "typing"} placeholder={greeted ? "Ask Prism in plain English…" : ""} className="h-10 flex-1 bg-transparent text-[15px] outline-none placeholder:text-muted" autoComplete="off" />
-                  <kbd className="hidden rounded-[6px] px-1.5 py-0.5 font-mono text-[10.5px] text-muted ring-1 ring-line sm:block" aria-hidden>Enter</kbd>
+                  <kbd className="hidden rounded-[6px] px-1.5 py-0.5 font-mono text-[11px] text-muted ring-1 ring-line sm:block" aria-hidden>Enter</kbd>
                   <button type="submit" disabled={busy || !draft.trim()} aria-label="Send" className="grid h-10 w-10 place-items-center rounded-[10px] bg-violet text-white transition-[opacity,transform] duration-200 hover:bg-purple active:scale-90 disabled:opacity-40">
                     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden><path d="M7 12V2M3 6l4-4 4 4" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" /></svg>
                   </button>
@@ -320,7 +320,7 @@ export function PrismDemo() {
             </div>
           </div>
         </div>
-        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.04em] text-muted-dark">Interface and data are illustrative. The production experience will use approved Botree Prism UI.</p>
+        <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.05em] text-muted-dark">Interface and data are illustrative. The production experience will use approved Botree Prism UI.</p>
       </Container>
     </Frame>
   );

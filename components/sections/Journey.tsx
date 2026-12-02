@@ -99,25 +99,25 @@ function StopCard({ s, i, n, lit }: { s: Stop; i: number; n: number; lit: boolea
   return (
     <article className={`w-full max-w-[540px] rounded-[22px] bg-paper p-6 shadow-[0_1px_0_rgba(11,7,18,.06),0_30px_60px_-42px_rgba(42,18,64,.5)] ring-1 ring-inset ring-line transition-[opacity,transform] duration-500 ease-out-soft max-sm:p-5 sm:p-8 ${lit ? "translate-y-0 opacity-100" : "translate-y-3.5 opacity-50"}`}>
       <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
-        <Mono className="inline-flex items-center gap-2 text-[12px] text-ink"><span className={`h-2.5 w-2.5 rounded-[3px] ${dot[s.art]}`} aria-hidden />{s.who}</Mono>
-        <Mono className="text-[12px] text-muted">Stop {i + 1} of {n}</Mono>
-        <span className="ml-auto rounded-full px-2.5 py-1 text-[12.5px] font-medium text-ink ring-1 ring-inset ring-line">{s.prod}</span>
+        <Mono className="inline-flex items-center gap-2 text-ink"><span className={`h-2.5 w-2.5 rounded-[3px] ${dot[s.art]}`} aria-hidden />{s.who}</Mono>
+        <Mono className="text-muted">Stop {i + 1} of {n}</Mono>
+        <span className="ml-auto rounded-full px-2.5 py-1 t-caption font-medium text-ink ring-1 ring-inset ring-line">{s.prod}</span>
       </div>
-      <h3 className="mt-4 text-balance text-[24px] font-medium leading-[1.15] tracking-[-0.02em] lg:text-[28px]">{s.h}</h3>
-      <p className="mt-3 text-[16px] leading-[1.5] text-muted">{s.p}</p>
+      <h3 className="mt-4 text-balance t-card-title">{s.h}</h3>
+      <p className="mt-3 t-body text-muted">{s.p}</p>
       <div className="mt-5 grid border-y border-line sm:grid-cols-2">
         <div className="border-b border-line py-4 sm:border-b-0 sm:border-r sm:pr-4">
           <Mono className="text-muted">Usually</Mono>
-          <p className="mt-2 text-[14.5px] leading-[1.45] text-ink/80">{s.wrong}</p>
+          <p className="mt-2 t-body text-ink/80">{s.wrong}</p>
         </div>
-        <div className="mesh-corner -my-px rounded-[14px] p-4 sm:my-2 sm:ml-4">
+        <div className="border-grad border-grad-2 -my-px rounded-[14px] p-4 sm:my-2 sm:ml-4">
           <Mono className="text-violet">✦ With Prism</Mono>
-          <p className="mt-2 text-[14.5px] leading-[1.45] text-ink">{s.prism}</p>
+          <p className="mt-2 t-body text-ink">{s.prism}</p>
         </div>
       </div>
       <div className="mt-4 grid gap-2">
         {s.stats.map((st) => (
-          <p key={st.l} className="flex flex-wrap items-baseline gap-x-3"><span className="text-[34px] leading-none tracking-[-0.03em] sm:text-[40px]">{st.v}</span><span className="text-[14.5px] text-muted">{st.l}</span></p>
+          <p key={st.l} className="flex flex-wrap items-baseline gap-x-3"><span className="t-stat-lg">{st.v}</span><span className="t-compact text-muted">{st.l}</span></p>
         ))}
       </div>
     </article>
@@ -212,7 +212,7 @@ export function Journey() {
               <Tag dark={night}>{journey.tag}</Tag>
               <H2 className={`mt-4 transition-colors ${night ? "text-white" : ""}`}>{journey.headline} <span className={night ? "text-white/60" : "text-tone2"}>{journey.headlineTone}</span></H2>
             </div>
-            <p className={`text-[16px] leading-[1.5] transition-colors ${night ? "text-white/70" : "text-muted"}`}>{journey.body}</p>
+            <p className={`t-lead transition-colors ${night ? "text-white/70" : "text-muted"}`}>{journey.body}</p>
           </div>
 
           {/* The carton rides the road through four stops as you scroll */}
@@ -241,7 +241,7 @@ export function Journey() {
                       <div ref={(el) => { artRefs.current[i] = el; }} className={`w-[84px] transition-transform duration-700 ease-out-soft lg:w-[clamp(180px,17vw,240px)] ${on ? "-translate-y-2 scale-[1.04]" : ""}`} style={{ filter: "drop-shadow(0 14px 18px rgba(42,18,64,.12))" }}>
                         <svg viewBox={SCENE_VB} className="block h-auto w-full overflow-visible" aria-hidden>{scenes[s.art]}</svg>
                       </div>
-                      <span className={`rounded-full px-2 py-1 font-mono text-[11px] font-semibold tracking-[0.04em] shadow-[0_1px_0_rgba(11,7,18,.06),0_8px_20px_-10px_rgba(11,7,18,.35)] transition-colors duration-300 lg:px-3 lg:py-1.5 lg:text-[12px] ${on ? "bg-ink text-white ring-1 ring-white/20" : "bg-paper text-ink"}`}>{s.time}</span>
+                      <span className={`rounded-full px-2 py-1 font-mono text-[11px] font-medium tracking-[0.05em] shadow-[0_1px_0_rgba(11,7,18,.06),0_8px_20px_-10px_rgba(11,7,18,.35)] transition-colors duration-300 lg:px-3 lg:py-1.5 ${on ? "bg-ink text-white ring-1 ring-white/20" : "bg-paper text-ink"}`}>{s.time}</span>
                     </div>
                     <div className={`flex ${even ? "lg:justify-end" : ""}`}><StopCard s={s} i={i} n={n} lit={on || done} /></div>
                   </li>

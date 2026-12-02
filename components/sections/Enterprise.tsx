@@ -68,7 +68,7 @@ function Stack({ hover, setHover }: { hover: string | null; setHover: (v: string
         const on = hover === l.id;
         return (
           <button key={l.id} type="button" onMouseEnter={() => setHover(l.id)} onMouseLeave={() => setHover(null)} onClick={() => setHover(on ? null : l.id)} style={pct(a)}
-            className={`absolute hidden -translate-x-[calc(100%+14px)] -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors sm:block ${on ? "bg-violet text-white" : "bg-paper text-ink ring-1 ring-line"}`}>
+            className={`absolute hidden -translate-x-[calc(100%+14px)] -translate-y-1/2 whitespace-nowrap rounded-full px-3 py-1 t-caption font-medium transition-colors sm:block ${on ? "bg-violet text-white" : "bg-paper text-ink ring-1 ring-line"}`}>
             {l.k}
           </button>
         );
@@ -77,7 +77,7 @@ function Stack({ hover, setHover }: { hover: string | null; setHover: (v: string
       <div className="absolute bottom-3 left-3 hidden max-w-[290px] sm:block" aria-live="polite">
         <p className="rounded-[14px] bg-paper/95 px-3.5 py-2.5 text-left shadow-[0_8px_24px_-14px_rgba(11,7,18,.35)] ring-1 ring-line backdrop-blur">
           {cur
-            ? <><Mono className="text-violet">{cur.k}</Mono><span className="mt-0.5 block text-[13.5px]">{cur.t}</span></>
+            ? <><Mono className="text-violet">{cur.k}</Mono><span className="mt-0.5 block t-compact">{cur.t}</span></>
             : <Mono className="text-muted">Hover a layer to see how it connects</Mono>}
         </p>
       </div>
@@ -93,7 +93,7 @@ export function Enterprise() {
         <div className="flex flex-col">
           <Tag>Enterprise readiness</Tag>
           <H2 className="mt-4">{enterprise.headline}</H2>
-          <p className="mt-5 max-w-[480px] text-[16px] leading-[1.5] text-muted">{enterprise.body}</p>
+          <p className="mt-5 max-w-[480px] t-lead text-muted">{enterprise.body}</p>
 
           <Mono className="mt-10 block text-muted">Integrates with</Mono>
           <ul className="mt-4 flex flex-wrap gap-2.5" onMouseLeave={() => setHover(null)}>
@@ -104,11 +104,11 @@ export function Enterprise() {
               </li>
             ))}
           </ul>
-          <p className="mt-5 flex items-center gap-2 text-[13.5px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-violet" aria-hidden />Two-way sync, on a cloud-native platform</p>
+          <p className="mt-5 flex items-center gap-2 t-caption text-muted"><span className="h-1.5 w-1.5 rounded-full bg-violet" aria-hidden />Two-way sync, on a cloud-native platform</p>
         </div>
         <div className="relative h-[260px] overflow-hidden rounded-[22px] bg-paper ring-1 ring-inset ring-line sm:h-[400px] lg:h-auto lg:min-h-[420px]">
           <div className="absolute inset-0 flex items-center justify-center p-2"><div className="relative aspect-[880/560] max-h-full w-full"><Stack hover={hover} setHover={setHover} /></div></div>
-          <p className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[10.5px] uppercase tracking-[0.05em] text-muted">Two-way sync</p>
+          <p className="absolute left-4 top-4 rounded-full bg-paper/90 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.05em] text-muted">Two-way sync</p>
         </div>
         <ul className="-mt-6 space-y-2 sm:hidden">
           {[...layers].reverse().map((l) => (
