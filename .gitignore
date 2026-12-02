@@ -1,0 +1,12 @@
+node_modules
+.next
+.DS_Store
+next-env.d.ts
+*.tsbuildinfo
+
+# Local tooling and design references (not used by the site)
+.impeccable
+/Reference/
+/logos/
+.vercel
+.env*
