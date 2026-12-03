@@ -12,11 +12,22 @@
 export type Status = "pending" | "illustrative" | "placeholder" | "approved";
 
 export const nav = {
-  links: [
-    { label: "Solutions", href: "#problem" },
-    { label: "Customers", href: "#customers" },
-    { label: "Resources", href: "#journey" },
-    { label: "Company", href: "#footer" },
+  groups: [
+    { label: "Explore Products", items: [
+      { label: "Botree Prism", href: "#prism" },
+      { label: "Prism modules", href: "#platform" },
+      { label: "AI in action", href: "#ai" },
+    ] },
+    { label: "Company", items: [
+      { label: "Customers", href: "#customers" },
+      { label: "Enterprise", href: "#enterprise" },
+      { label: "Contact", href: "#footer" },
+    ] },
+    { label: "Resources", items: [
+      { label: "How Prism works", href: "#how-prism-works" },
+      { label: "The RTM journey", href: "#journey" },
+      { label: "The market problem", href: "#problem" },
+    ] },
   ],
   cta: "Book a demo",
 };

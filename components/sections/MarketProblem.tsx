@@ -3,7 +3,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { problem, type StakeholderId } from "@/content/site";
 import { Frame, Container, Tag, H2, Mono, Check, Cross, StatusBadge } from "@/components/ui/Layout";
-import { Floor, IsoTier, isoPt, palettes, type Pt } from "@/components/viz/Iso";
+import { Floor, IsoBox, IsoTier, isoPt, palettes, type Pt } from "@/components/viz/Iso";
 import { track } from "@/lib/analytics";
 import { useReduced } from "@/lib/use-reduced";
 
@@ -25,6 +25,7 @@ const pct = (p: Pt) => ({ left: `${((p[0] - VX) / VW) * 100}%`, top: `${((p[1] -
 // Prism sits at the back of the triangle, where it can reach all three.
 const HUB: [number, number] = [6.0, 6.0];
 const HS = 2.0;
+const HM = HS * 0.72;
 
 function Scene({ active, onPick, connected }: { active: StakeholderId; onPick: (id: StakeholderId) => void; connected: boolean }) {
   const reduced = useReduced();
@@ -81,7 +82,22 @@ function Scene({ active, onPick, connected }: { active: StakeholderId; onPick: (
 
         {/* Botree Prism rises into the centre */}
         <g style={{ transform: connected ? "translateY(0)" : "translateY(36px)", opacity: connected ? 1 : 0, transition: `transform .7s ${ease} .1s, opacity .45s .1s` }}>
-          <IsoTier x={HUB[0] - HS / 2} y={HUB[1] - HS / 2} s={HS} u={u} o={o} p={[palettes.ink, palettes.violet, palettes.magenta]} h={[0.3, 0.6, 1.0]} />
+          {/* Hub: dark base, one lilac block, and the Botree Prism mark standing on top */}
+          <IsoBox x={HUB[0] - HS / 2} y={HUB[1] - HS / 2} w={HS} d={HS} h={0.3} u={u} o={o} p={palettes.ink} />
+          <IsoBox x={HUB[0] - HM / 2} y={HUB[1] - HM / 2} z={0.3} w={HM} d={HM} h={0.55} u={u} o={o} p={palettes.lilac} />
+          {(() => {
+            const [cx, cy] = isoPt(HUB[0], HUB[1], 0.85, u, o);
+            const w = 54, h = (w * 112) / 128;
+            return (
+              <g style={{ pointerEvents: "none" }}>
+                <ellipse cx={cx} cy={cy + 2} rx={w * 0.34} ry={w * 0.1} fill="rgba(61,0,102,.18)" style={{ filter: "blur(3px)" }} />
+                <g>
+                  <image href="/prism-logo.svg" x={cx - w / 2} y={cy - h + 4} width={w} height={h} />
+                  {!reduced && <animateTransform attributeName="transform" type="translate" values="0 0; 0 -3; 0 0" dur="3.6s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1; .45 0 .55 1" />}
+                </g>
+              </g>
+            );
+          })()}
         </g>
         {tier("salesperson")}
         {tier("distributor")}
